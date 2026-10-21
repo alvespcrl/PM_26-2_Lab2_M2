@@ -2,6 +2,7 @@ import java.time.LocalDate;
 import java.util.LinkedList;
 import java.util.List;
 
+
 /** 
  * MIT License
  *
@@ -81,8 +82,15 @@ public class Contratado extends Professor {
 	 */
 	@Override 
 	protected double cargaAtual(){
-		//TODO
-		return  0;
+		double horas = 0;
+		for (EDisciplina d : disciplinas){
+			horas += d.horasAula();
+			horas *= (1 + EXTRA_CLASSE);
+		}
+		for (EAtividade e : outrasFuncoes){
+			horas *= e.cargaHoraria();
+		}
+		return  horas;
 	}
 	
 
@@ -93,8 +101,12 @@ public class Contratado extends Professor {
 	 * @return quantidade de disciplinas do contratado após a inclusão
 	 */
 	public int incluirDisciplinas(List<EDisciplina> turmas) {
-		//TODO
-		return 0;
+		for(EDisciplina d : turmas){
+			if(!disciplinas.contains(d) && (cargaAtual() + d.horasAula() < MAX_HORAS)){
+				disciplinas.add(d);
+			}
+		}
+		return disciplinas.size();
 	}
 
 	/**
@@ -118,7 +130,15 @@ public class Contratado extends Professor {
 	 * @return valor do salário mensal, em reais
 	 */
 	public double salarioMensal() {
-		//TODO
-		return 0;
+		double salario =  (HORA_AULA * cargaAtual()) * SEMANAS_MES;
+		int quantidadeAnos = LocalDate.now().getYear() - dataContratacao.getYear();
+
+		double salarioAdicional = salario;
+
+		while(quantidadeAnos >= ANOS_ADICIONAL){
+			salarioAdicional += salario * ADICIONAL;
+			quantidadeAnos -= ANOS_ADICIONAL;
+		}
+		return salarioAdicional;
 	}
 }

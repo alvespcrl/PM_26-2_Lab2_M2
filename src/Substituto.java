@@ -91,8 +91,21 @@ public class Substituto extends Professor {
 	 * @return quantidade de disciplinas do substituto após a inclusão
 	 */
 	public int incluirDisciplinas(List<EDisciplina> turmas) {
-		//TODO
-		return  0;
+		int cargaHora = 0;
+
+		for (EDisciplina e : disciplinas){
+			cargaHora += e.horasAula();
+		}
+
+		for (EDisciplina d : turmas){
+			if(!disciplinas.contains(d) && (cargaHora + d.horasAula() < MAX_AULAS)){
+			disciplinas.add(d);
+			}
+			if(cargaHora < MIN_AULAS){
+				disciplinas.clear();
+			}
+		}
+		return disciplinas.size();
 	}
 
 	/**
